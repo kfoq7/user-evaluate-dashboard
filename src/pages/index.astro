@@ -1,0 +1,366 @@
+---
+import Layout from '../layouts/Layout.astro'
+
+import users from '../../data/users.json'
+
+// Calcular estadísticas
+const totalUsers = users.length
+const totalManagers = users.filter((u: any) => u.role === 'manager').length
+const totalEmployees = users.filter((u: any) => u.role === 'employee').length
+
+// Calcular promedio de rendimiento
+const averagePerformance = Math.round(
+  users.reduce((sum: number, user: any) => sum + user.performance.score, 0) / totalUsers,
+)
+
+// Calcular total de tareas completadas
+const totalTasksCompleted = users.reduce(
+  (sum: number, user: any) => sum + user.performance.tasksCompleted,
+  0,
+)
+
+// Departamentos únicos
+const departments = [...new Set(users.map((u: any) => u.department))]
+
+// Usuarios por departamento
+const usersByDepartment = departments.map(dept => ({
+  name: dept,
+  count: users.filter((u: any) => u.department === dept).length,
+}))
+
+// Top 5 usuarios con mejor rendimiento
+const topPerformers = [...users]
+  .sort((a: any, b: any) => b.performance.score - a.performance.score)
+  .slice(0, 5)
+
+// Distribución de calidad
+const qualityDistribution = {
+  Excellent: users.filter((u: any) => u.performance.quality === 'Excellent').length,
+  Good: users.filter((u: any) => u.performance.quality === 'Good').length,
+  Average: users.filter((u: any) => u.performance.quality === 'Average').length,
+  Poor: users.filter((u: any) => u.performance.quality === 'Poor').length,
+}
+
+// Datos para el gráfico de barras
+const chartData = {
+  labels: departments,
+  data: usersByDepartment.map(d => d.count),
+}
+---
+
+<Layout title="Inicio - Dashboard de Usuarios">
+  <div class="container mx-auto px-4 py-8 max-w-7xl">
+    <h1 class="text-4xl font-bold mb-8 text-gray-800">Resumen General de Usuarios</h1>
+
+    <!-- Análisis generado por IA -->
+    <div
+      class="bg-gradient-to-r from-purple-50 to-blue-50 rounded-lg shadow-md p-6 mb-8 border-l-4 border-purple-500"
+    >
+      <div class="flex items-start gap-3 mb-3">
+        <svg
+          class="w-6 h-6 text-purple-600 mt-1 flex-shrink-0"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
+          ></path>
+        </svg>
+        <div>
+          <h2 class="text-xl font-bold text-gray-800 mb-2">
+            💡 Análisis Inteligente del Desempeño
+          </h2>
+          <p class="text-gray-700 leading-relaxed">
+            Basado en los datos actuales, el equipo muestra un rendimiento promedio del <strong
+              >{averagePerformance}%</strong
+            >, lo cual indica un nivel de productividad <strong
+              >{
+                averagePerformance >= 85
+                  ? 'excelente'
+                  : averagePerformance >= 70
+                    ? 'sólido'
+                    : 'que requiere atención'
+              }</strong
+            >. El departamento de <strong
+              >{usersByDepartment.sort((a, b) => b.count - a.count)[0].name}</strong
+            > lidera en cantidad de personal con
+            <strong>
+              {usersByDepartment.sort((a, b) => b.count - a.count)[0].count} colaboradores</strong
+            >, mientras que la distribución de calidad muestra que <strong
+              >{qualityDistribution.Excellent + qualityDistribution.Good}</strong
+            > empleados están en las categorías de excelente y bueno. Se recomienda enfocarse en los {
+              qualityDistribution.Poor + qualityDistribution.Average
+            } colaboradores en categorías promedio y bajo para optimizar el rendimiento general del equipo.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tarjetas de estadísticas -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+      <div class="bg-white rounded-lg shadow-md p-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-gray-500 text-sm font-medium">Total Usuarios</p>
+            <p class="text-3xl font-bold text-gray-900">{totalUsers}</p>
+          </div>
+          <div class="bg-blue-100 rounded-full p-3">
+            <svg
+              class="w-8 h-8 text-blue-600"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"
+              ></path>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-lg shadow-md p-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-gray-500 text-sm font-medium">Rendimiento Promedio</p>
+            <p class="text-3xl font-bold text-gray-900">{averagePerformance}%</p>
+          </div>
+          <div class="bg-green-100 rounded-full p-3">
+            <svg
+              class="w-8 h-8 text-green-600"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
+              ></path>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-lg shadow-md p-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-gray-500 text-sm font-medium">Tareas Completadas</p>
+            <p class="text-3xl font-bold text-gray-900">{totalTasksCompleted}</p>
+          </div>
+          <div class="bg-purple-100 rounded-full p-3">
+            <svg
+              class="w-8 h-8 text-purple-600"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"
+              ></path>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-lg shadow-md p-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-gray-500 text-sm font-medium">Gerentes</p>
+            <p class="text-3xl font-bold text-gray-900">{totalManagers}</p>
+            <p class="text-sm text-gray-500 mt-1">{totalEmployees} empleados</p>
+          </div>
+          <div class="bg-orange-100 rounded-full p-3">
+            <svg
+              class="w-8 h-8 text-orange-600"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+              ></path>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gráfico de Barras -->
+    <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+      <h2 class="text-2xl font-bold mb-4 text-gray-800">
+        Distribución de Personal por Departamento
+      </h2>
+      <div class="relative" style="height: 400px;">
+        <canvas id="departmentChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Dos columnas: Top performers y Usuarios por departamento -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+      <!-- Top 5 Mejores Rendimientos -->
+      <div class="bg-white rounded-lg shadow-md p-6">
+        <h2 class="text-2xl font-bold mb-4 text-gray-800">Top 5 Mejores Rendimientos</h2>
+        <div class="space-y-3">
+          {
+            topPerformers.map((user: any, index: number) => (
+              <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                <div class="flex items-center gap-3">
+                  <span class="text-lg font-bold text-gray-500">#{index + 1}</span>
+                  <div>
+                    <p class="font-semibold text-gray-900">{user.name}</p>
+                    <p class="text-sm text-gray-600">{user.department}</p>
+                  </div>
+                </div>
+                <span class="text-lg font-bold text-green-600">{user.performance.score}%</span>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Usuarios por Departamento -->
+      <div class="bg-white rounded-lg shadow-md p-6">
+        <h2 class="text-2xl font-bold mb-4 text-gray-800">Usuarios por Departamento</h2>
+        <div class="space-y-4">
+          {
+            usersByDepartment.map((dept: any) => (
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-medium text-gray-900">{dept.name}</span>
+                  <span class="font-bold text-gray-700">{dept.count}</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2">
+                  <div
+                    class="bg-blue-600 h-2 rounded-full"
+                    style={`width: ${(dept.count / totalUsers) * 100}%`}
+                  />
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Distribución de Calidad -->
+    <div class="bg-white rounded-lg shadow-md p-6">
+      <h2 class="text-2xl font-bold mb-6 text-gray-800">Distribución de Calidad de Rendimiento</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="text-center p-4 bg-green-50 rounded-lg">
+          <p class="text-3xl font-bold text-green-600">{qualityDistribution.Excellent}</p>
+          <p class="text-sm text-gray-600 mt-1">Excelente</p>
+        </div>
+        <div class="text-center p-4 bg-blue-50 rounded-lg">
+          <p class="text-3xl font-bold text-blue-600">{qualityDistribution.Good}</p>
+          <p class="text-sm text-gray-600 mt-1">Bueno</p>
+        </div>
+        <div class="text-center p-4 bg-yellow-50 rounded-lg">
+          <p class="text-3xl font-bold text-yellow-600">{qualityDistribution.Average}</p>
+          <p class="text-sm text-gray-600 mt-1">Promedio</p>
+        </div>
+        <div class="text-center p-4 bg-red-50 rounded-lg">
+          <p class="text-3xl font-bold text-red-600">{qualityDistribution.Poor}</p>
+          <p class="text-sm text-gray-600 mt-1">Bajo</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script is:inline define:vars={{ chartData }}>
+    // Cargar Chart.js desde CDN
+    const script = document.createElement('script')
+    script.src = 'https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js'
+    script.onload = function () {
+      const ctx = document.getElementById('departmentChart')
+      new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: chartData.labels,
+          datasets: [
+            {
+              label: 'Número de Empleados',
+              data: chartData.data,
+              backgroundColor: [
+                'rgba(59, 130, 246, 0.8)',
+                'rgba(16, 185, 129, 0.8)',
+                'rgba(245, 158, 11, 0.8)',
+                'rgba(239, 68, 68, 0.8)',
+                'rgba(139, 92, 246, 0.8)',
+                'rgba(236, 72, 153, 0.8)',
+              ],
+              borderColor: [
+                'rgb(59, 130, 246)',
+                'rgb(16, 185, 129)',
+                'rgb(245, 158, 11)',
+                'rgb(239, 68, 68)',
+                'rgb(139, 92, 246)',
+                'rgb(236, 72, 153)',
+              ],
+              borderWidth: 2,
+              borderRadius: 8,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: false,
+            },
+            tooltip: {
+              backgroundColor: 'rgba(0, 0, 0, 0.8)',
+              padding: 12,
+              titleFont: {
+                size: 14,
+              },
+              bodyFont: {
+                size: 13,
+              },
+            },
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: {
+                stepSize: 1,
+                font: {
+                  size: 12,
+                },
+              },
+              grid: {
+                color: 'rgba(0, 0, 0, 0.05)',
+              },
+            },
+            x: {
+              ticks: {
+                font: {
+                  size: 12,
+                },
+              },
+              grid: {
+                display: false,
+              },
+            },
+          },
+        },
+      })
+    }
+    document.head.appendChild(script)
+  </script>
+</Layout>

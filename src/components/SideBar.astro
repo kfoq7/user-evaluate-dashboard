@@ -1,0 +1,45 @@
+---
+import HomeIcon from './icons/Home.astro'
+
+const homeLinks = [
+  {
+    name: 'Bienvenidos',
+    path: '/',
+    Icon: HomeIcon,
+  },
+  {
+    name: 'Dashboard',
+    path: '/users',
+    Icon: HomeIcon,
+  },
+  {
+    name: 'Evaluar Usuario',
+    path: '/evaluate',
+    Icon: HomeIcon,
+  },
+]
+---
+
+<aside
+  class="fixed top-0 left-0 z-20 flex-col hidden w-64 h-full font-normal duration-75 md:flex transform-width"
+>
+  <div class="relative flex flex-col flex-1 min-h-0 pt-0 bg-white border-r border-gray-200">
+    <div class="flex flex-col flex-1 pt-5 overflow-y-auto">
+      <ul class="pb-2 space-y-2">
+        {
+          homeLinks.map(({ name, path, Icon }) => (
+            <li>
+              <a
+                href={path}
+                class="flex items-center p-2 text-base text-gray-900 rounded-lg hover:bg-gray-100 group"
+              >
+                <Icon />
+                <span class="ml-3"> {name} </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</aside>

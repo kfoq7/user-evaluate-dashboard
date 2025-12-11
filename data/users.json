@@ -1,0 +1,371 @@
+[
+  {
+    "id": "user_1764885361141",
+    "name": "Sarah Johnson",
+    "email": "sarah.johnson@company.com",
+    "role": "employee",
+    "department": "Engineering",
+    "createdAt": "2025-12-04T21:56:01.141Z",
+    "lastActive": "2025-12-11T21:32:15.162Z",
+    "performance": {
+      "score": 80,
+      "tasksCompleted": 0,
+      "tasksAssigned": 0,
+      "completionRate": 0,
+      "averageTimePerTask": 0,
+      "quality": 60,
+      "productivity": 0,
+      "lastEvaluation": "2025-12-11T21:32:15.162Z"
+    },
+    "progress": {
+      "currentGoals": [],
+      "completedGoals": [],
+      "milestones": [],
+      "skills": [],
+      "trainingCompleted": []
+    }
+  },
+  {
+    "id": "user_1764886197999",
+    "name": "Michael Chen",
+    "email": "michael.chen@company.com",
+    "role": "manager",
+    "department": "Product",
+    "createdAt": "2025-12-04T22:09:57.999Z",
+    "lastActive": "2025-12-11T18:56:51.817Z",
+    "performance": {
+      "score": 95,
+      "tasksCompleted": 0,
+      "tasksAssigned": 0,
+      "completionRate": 0,
+      "averageTimePerTask": 0,
+      "quality": 90,
+      "productivity": 0,
+      "lastEvaluation": "2025-12-11T18:56:51.817Z"
+    },
+    "progress": {
+      "currentGoals": [],
+      "completedGoals": [],
+      "milestones": [],
+      "skills": [],
+      "trainingCompleted": []
+    }
+  },
+  {
+    "id": "user_1764886345927",
+    "name": "Emily Davis",
+    "email": "emily.davis@company.com",
+    "role": "employee",
+    "department": "Design",
+    "createdAt": "2025-12-04T22:12:25.927Z",
+    "lastActive": "2025-12-07T00:58:07.563Z",
+    "performance": {
+      "score": 40,
+      "tasksCompleted": 0,
+      "tasksAssigned": 0,
+      "completionRate": 0,
+      "averageTimePerTask": 0,
+      "quality": 60,
+      "productivity": 0,
+      "lastEvaluation": "2025-12-07T00:58:07.563Z"
+    },
+    "progress": {
+      "currentGoals": [],
+      "completedGoals": [],
+      "milestones": [],
+      "skills": [],
+      "trainingCompleted": []
+    }
+  },
+  {
+    "id": "user_1764886400001",
+    "name": "David Rodriguez",
+    "email": "david.rodriguez@company.com",
+    "role": "employee",
+    "department": "Engineering",
+    "createdAt": "2025-12-05T10:15:30.000Z",
+    "lastActive": "2025-12-10T14:22:10.000Z",
+    "performance": {
+      "score": 88,
+      "tasksCompleted": 42,
+      "tasksAssigned": 48,
+      "completionRate": 87.5,
+      "averageTimePerTask": 3.5,
+      "quality": 85,
+      "productivity": 90,
+      "lastEvaluation": "2025-12-10T14:22:10.000Z"
+    },
+    "progress": {
+      "currentGoals": [
+        "Complete API refactoring",
+        "Learn Kubernetes"
+      ],
+      "completedGoals": [
+        "Master React",
+        "AWS Certification"
+      ],
+      "milestones": [
+        "Senior Developer Promotion"
+      ],
+      "skills": [
+        "React",
+        "Node.js",
+        "TypeScript",
+        "AWS"
+      ],
+      "trainingCompleted": [
+        "Advanced JavaScript",
+        "Cloud Architecture"
+      ]
+    }
+  },
+  {
+    "id": "user_1764886400002",
+    "name": "Jennifer Martinez",
+    "email": "jennifer.martinez@company.com",
+    "role": "manager",
+    "department": "Marketing",
+    "createdAt": "2025-11-20T08:30:00.000Z",
+    "lastActive": "2025-12-11T03:11:57.007Z",
+    "performance": {
+      "score": 92,
+      "tasksCompleted": 55,
+      "tasksAssigned": 60,
+      "completionRate": 91.7,
+      "averageTimePerTask": 2.8,
+      "quality": null,
+      "productivity": 88,
+      "lastEvaluation": "2025-12-11T03:11:57.007Z"
+    },
+    "progress": {
+      "currentGoals": [
+        "Q4 Campaign Launch",
+        "Team Expansion"
+      ],
+      "completedGoals": [
+        "Increase Brand Awareness",
+        "Social Media Strategy"
+      ],
+      "milestones": [
+        "Director Promotion",
+        "Award Winner 2024"
+      ],
+      "skills": [
+        "Digital Marketing",
+        "SEO",
+        "Analytics",
+        "Leadership"
+      ],
+      "trainingCompleted": [
+        "Marketing Management",
+        "Data Analysis"
+      ]
+    }
+  },
+  {
+    "id": "user_1764886400003",
+    "name": "Robert Taylor",
+    "email": "robert.taylor@company.com",
+    "role": "employee",
+    "department": "Sales",
+    "createdAt": "2025-10-15T12:00:00.000Z",
+    "lastActive": "2025-12-10T16:30:00.000Z",
+    "performance": {
+      "score": 78,
+      "tasksCompleted": 38,
+      "tasksAssigned": 50,
+      "completionRate": 76,
+      "averageTimePerTask": 4.2,
+      "quality": 80,
+      "productivity": 75,
+      "lastEvaluation": "2025-12-10T16:30:00.000Z"
+    },
+    "progress": {
+      "currentGoals": [
+        "Meet Q4 Sales Target",
+        "Close 10 Enterprise Deals"
+      ],
+      "completedGoals": [
+        "Sales Training Certification"
+      ],
+      "milestones": [
+        "Top Performer Q3"
+      ],
+      "skills": [
+        "Sales",
+        "Negotiation",
+        "CRM",
+        "B2B"
+      ],
+      "trainingCompleted": [
+        "Sales Fundamentals",
+        "Customer Relations"
+      ]
+    }
+  },
+  {
+    "id": "user_1764886400004",
+    "name": "Amanda Wilson",
+    "email": "amanda.wilson@company.com",
+    "role": "employee",
+    "department": "Design",
+    "createdAt": "2025-09-01T09:00:00.000Z",
+    "lastActive": "2025-12-11T11:20:00.000Z",
+    "performance": {
+      "score": 85,
+      "tasksCompleted": 62,
+      "tasksAssigned": 70,
+      "completionRate": 88.6,
+      "averageTimePerTask": 3.1,
+      "quality": 90,
+      "productivity": 82,
+      "lastEvaluation": "2025-12-11T11:20:00.000Z"
+    },
+    "progress": {
+      "currentGoals": [
+        "Redesign Mobile App",
+        "Build Design System"
+      ],
+      "completedGoals": [
+        "Website Redesign",
+        "Brand Guidelines"
+      ],
+      "milestones": [
+        "Lead Designer",
+        "Award Winning Design"
+      ],
+      "skills": [
+        "UI/UX",
+        "Figma",
+        "Adobe Creative Suite",
+        "Prototyping"
+      ],
+      "trainingCompleted": [
+        "Advanced UX Design",
+        "Design Thinking"
+      ]
+    }
+  },
+  {
+    "id": "user_1764886400005",
+    "name": "James Anderson",
+    "email": "james.anderson@company.com",
+    "role": "manager",
+    "department": "Engineering",
+    "createdAt": "2025-08-10T14:30:00.000Z",
+    "lastActive": "2025-12-11T18:59:57.004Z",
+    "performance": {
+      "score": 95,
+      "tasksCompleted": 48,
+      "tasksAssigned": 50,
+      "completionRate": 96,
+      "averageTimePerTask": 2.5,
+      "quality": 96,
+      "productivity": 93,
+      "lastEvaluation": "2025-12-11T18:59:57.004Z"
+    },
+    "progress": {
+      "currentGoals": [
+        "Scale Infrastructure",
+        "Team Growth to 15"
+      ],
+      "completedGoals": [
+        "Migrate to Microservices",
+        "Implement CI/CD"
+      ],
+      "milestones": [
+        "Engineering Director",
+        "Patent Holder"
+      ],
+      "skills": [
+        "System Design",
+        "Leadership",
+        "Cloud Architecture",
+        "DevOps"
+      ],
+      "trainingCompleted": [
+        "Executive Leadership",
+        "Cloud Engineering"
+      ]
+    }
+  },
+  {
+    "id": "user_1764886400006",
+    "name": "Lisa Thompson",
+    "email": "lisa.thompson@company.com",
+    "role": "employee",
+    "department": "Product",
+    "createdAt": "2025-07-22T10:45:00.000Z",
+    "lastActive": "2025-12-09T15:50:00.000Z",
+    "performance": {
+      "score": 82,
+      "tasksCompleted": 44,
+      "tasksAssigned": 55,
+      "completionRate": 80,
+      "averageTimePerTask": 3.8,
+      "quality": 85,
+      "productivity": 78,
+      "lastEvaluation": "2025-12-09T15:50:00.000Z"
+    },
+    "progress": {
+      "currentGoals": [
+        "Launch New Feature",
+        "User Research Study"
+      ],
+      "completedGoals": [
+        "Product Roadmap",
+        "Market Analysis"
+      ],
+      "milestones": [
+        "Product Launch Success"
+      ],
+      "skills": [
+        "Product Management",
+        "Analytics",
+        "Agile",
+        "User Research"
+      ],
+      "trainingCompleted": [
+        "Product Strategy",
+        "Agile Methodologies"
+      ]
+    }
+  },
+  {
+    "id": "user_1764886400007",
+    "name": "Christopher Lee",
+    "email": "christopher.lee@company.com",
+    "role": "employee",
+    "department": "Sales",
+    "createdAt": "2025-11-05T13:20:00.000Z",
+    "lastActive": "2025-12-11T02:55:27.719Z",
+    "performance": {
+      "score": 65,
+      "tasksCompleted": 28,
+      "tasksAssigned": 45,
+      "completionRate": 62.2,
+      "averageTimePerTask": 5,
+      "quality": null,
+      "productivity": 60,
+      "lastEvaluation": "2025-12-11T02:55:27.719Z"
+    },
+    "progress": {
+      "currentGoals": [
+        "Improve Close Rate",
+        "Complete Sales Training"
+      ],
+      "completedGoals": [
+        "Onboarding Program"
+      ],
+      "milestones": [],
+      "skills": [
+        "Sales",
+        "Communication",
+        "CRM"
+      ],
+      "trainingCompleted": [
+        "Sales Basics"
+      ]
+    }
+  }
+]
